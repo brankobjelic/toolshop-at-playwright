@@ -25,7 +25,6 @@ test.describe('Checkout', () => {
         await page.locator('[data-test="postal_code"]').fill('21000');
         await page.locator('[data-test="house_number"]').fill('11');
 
-        await page.pause();
         await expect(page.locator('[data-test="proceed-3"]')).toBeEnabled({ timeout: 10000 });
         await page.locator('[data-test="proceed-3"]').click();
 
