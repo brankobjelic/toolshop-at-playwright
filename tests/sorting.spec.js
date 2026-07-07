@@ -12,14 +12,12 @@ test.describe('Product Sorting', () => {
       return priceTexts.map(text => parseFloat(text.replace('$', '')));
     };
 
-    // Wait until the list is actually sorted (retries automatically)
     await expect.poll(async () => {
       const prices = await getPrices();
       const sorted = [...prices].sort((a, b) => a - b);
       return JSON.stringify(prices) === JSON.stringify(sorted);
     }, { timeout: 10000 }).toBe(true);
 
-    // Final assertion for clarity/reporting
     const prices = await getPrices();
     const sortedPrices = [...prices].sort((a, b) => a - b);
     expect(prices).toEqual(sortedPrices);
